@@ -12,7 +12,22 @@
   --color-tertiary-opacity: #ff58602d;
   --gradient-primary: linear-gradient(to top left, #39b385, #9be15d);
   --gradient-secondary: linear-gradient(to top left, #ffb003, #ffcb03);
+  --container-max-width: 120rem;
+  --content-side-padding: 3rem;
+  --gutter: clamp(1.5rem, 2vw, 4rem);
 }
+
+/*
+  HOW TO REUSE (CSS components)
+  - Copy the `:root` variables block into your project to keep colors/spacing
+    consistent. Then copy the specific component CSS you need (nav, header,
+    features, operations, slider, modal).
+  - Notes:
+    * `.nav__toggle` + `.nav--open` are referenced by JS for mobile nav.
+    * `.lazy-img` works with the lazy-loading JS (removes blur after load).
+    * Tabs rely on `.operations__tab` (buttons) and `.operations__content--n` panels.
+    * Slider requires `.slide` elements (JS sets inline `transform` values).
+*/
 
 * {
   margin: 0;
@@ -26,7 +41,7 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-weight: 300;
   color: #444;
   line-height: 1.9;
@@ -38,7 +53,9 @@ body {
   padding: 15rem 3rem;
   border-top: 1px solid #ddd;
 
-  transition: transform 1s, opacity 1s;
+  transition:
+    transform 1s,
+    opacity 1s;
 }
 
 .section--hidden {
@@ -47,8 +64,9 @@ body {
 }
 
 .section__title {
-  max-width: 80rem;
+  max-width: var(--container-max-width);
   margin: 0 auto 8rem auto;
+  padding: 0 var(--content-side-padding);
 }
 
 .section__description {
@@ -100,10 +118,30 @@ p {
   color: #666;
 }
 
-/* This is BAD for accessibility! Don't do in the real world! */
-button:focus {
-  outline: none;
+/* Accessible focus styles */
+/* Use :focus-visible so mouse users don't see outlines, keyboard users do */
+:focus-visible {
+  outline: 0.3rem solid var(--color-primary-darker);
+  outline-offset: 0.4rem;
+  border-radius: 0.4rem;
 }
+
+/* Improve touch targets */
+.btn,
+.slider__btn,
+.nav__link--btn,
+.operations__tab {
+  min-height: 4.4rem;
+  min-width: 4.4rem;
+}
+
+/* Make links easier to tap */
+.nav__link,
+.footer__link {
+  padding: 0.6rem 0.4rem;
+}
+
+/* Prefer reduced motion support already handled elsewhere; keep interactive elements keyboard accessible */
 
 img {
   transition: filter 0.5s;
@@ -120,9 +158,20 @@ img {
   align-items: center;
   height: 9rem;
   width: 100%;
-  padding: 0 6rem;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-side-padding);
   z-index: 100;
 }
+/* ensure nav is a positioned ancestor for absolute dropdown */
+.nav {
+  position: relative;
+}
+
+/* Copyable NAV styles:
+   - Include `.nav__toggle` for the hamburger button.
+   - `.nav--open .nav__links` shows the mobile dropdown.
+*/
 
 /* nav and stickly class at the same time */
 .nav.sticky {
@@ -133,6 +182,27 @@ img {
 .nav__logo {
   height: 4.5rem;
   transition: all 0.3s;
+}
+
+/* hamburger toggle (hidden on desktop) */
+.nav__toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2.8rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Utility: visually-hidden for screen-reader only text */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
 }
 
 .nav__links {
@@ -172,7 +242,7 @@ img {
 
 /* HEADER */
 .header {
-  padding: 0 3rem;
+  padding: 0 var(--content-side-padding);
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -182,12 +252,12 @@ img {
 .header__title {
   flex: 1;
 
-  max-width: 115rem;
+  max-width: var(--container-max-width);
+  width: 100%;
   display: grid;
   grid-template-columns: 3fr 2fr;
-  row-gap: 3rem;
+  gap: var(--gutter);
   align-content: center;
-  justify-content: center;
 
   align-items: start;
   justify-items: start;
@@ -216,7 +286,7 @@ h4 {
 
 .highlight::after {
   display: block;
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -231,10 +301,14 @@ h4 {
 /* FEATURES */
 .features {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  margin: 0 12rem;
+  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+  gap: var(--gutter);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-side-padding);
 }
+
+/* Copyable FEATURES card styles: `.features`, `.features__feature`, `.features__icon` */
 
 .features__img {
   width: 100%;
@@ -243,7 +317,8 @@ h4 {
 .features__feature {
   align-self: center;
   justify-self: center;
-  width: 70%;
+  width: 100%;
+  max-width: 48rem;
   font-size: 1.5rem;
 }
 
@@ -271,11 +346,18 @@ h4 {
 
 /* OPERATIONS */
 .operations {
-  max-width: 100rem;
-  margin: 12rem auto 0 auto;
-
+  max-width: var(--container-max-width);
+  width: 100%;
+  margin: clamp(6rem, 10vw, 12rem) auto 0 auto;
+  padding: 0 var(--content-side-padding);
   background-color: #fff;
 }
+
+/* Copyable TABS (operations):
+  - Buttons: `.operations__tab` (give them `data-tab="n"`)
+  - Panels: `.operations__content--n`
+  - JS toggles `.operations__tab--active` and `.operations__content--active`
+*/
 
 .operations__tab-container {
   display: flex;
@@ -374,14 +456,19 @@ h4 {
 
 /* SLIDER */
 .slider {
-  max-width: 100rem;
+  width: 100%;
+  max-width: var(--container-max-width);
   height: 50rem;
   margin: 0 auto;
   position: relative;
 
-  /* IN THE END */
   overflow: hidden;
 }
+
+/* Copyable SLIDER notes:
+  - Keep `.slide` absolutely positioned; JS updates `transform` for animation.
+  - Controls: `.slider__btn--left`, `.slider__btn--right` and `.dots`.
+*/
 
 .slide {
   position: absolute;
@@ -395,6 +482,8 @@ h4 {
 
   /* THIS creates the animation! */
   transition: transform 1s;
+  left: 0;
+  will-change: transform;
 }
 
 .slide > img {
@@ -467,10 +556,11 @@ h4 {
 .testimonial {
   width: 65%;
   position: relative;
+  opacity: 1;
 }
 
 .testimonial::before {
-  content: '\201C';
+  content: "\201C";
   position: absolute;
   top: -5.7rem;
   left: -6.8rem;
@@ -548,7 +638,7 @@ h4 {
 
 /* FOOTER */
 .footer {
-  padding: 10rem 3rem;
+  padding: clamp(4rem, 8vw, 10rem) var(--content-side-padding);
   background-color: #37383d;
 }
 
@@ -600,6 +690,12 @@ h4 {
   transition: all 0.5s;
 }
 
+/* Copyable MODAL notes:
+   - `.modal` is the card; `.overlay` is the backdrop.
+   - Toggle `.hidden` to show/hide; buttons with classes `.btn--show-modal` and
+     `.btn--close-modal` are wired in JS.
+*/
+
 .overlay {
   position: fixed;
   top: 0;
@@ -636,6 +732,15 @@ h4 {
   padding: 1rem 1.5rem;
   border: 1px solid #ddd;
   border-radius: 0.5rem;
+  width: 100%;
+}
+
+.modal__form input:focus:invalid {
+  border: 1px solid var(--color-tertiary);
+}
+
+.modal__form input:focus:valid {
+  border: 1px solid var(--color-primary);
 }
 
 .modal__form button {
@@ -671,4 +776,329 @@ h4 {
   color: #bbb;
   font-size: 1.5rem;
   font-weight: 400;
+}
+
+/* -------------------------
+   Responsive overrides
+   Mobile (max-width: 767px) and larger breakpoints
+   ------------------------- */
+
+/* Responsive typography */
+h1 {
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+}
+.section__header {
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+h4 {
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 56%;
+  }
+
+  .nav {
+    padding: 0 1.5rem;
+    height: 6rem;
+  }
+
+  .nav__logo {
+    height: 3.2rem;
+  }
+
+  .nav__toggle {
+    display: block;
+    position: absolute;
+    right: var(--content-side-padding);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 300;
+  }
+
+  /* Hide primary nav by default on small screens; reveal via .nav--open */
+  .nav__links {
+    display: none;
+    flex-direction: column;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .nav.nav--open .nav__links {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f3f3f3;
+    padding: 5rem 6rem;
+    box-shadow: 0 4rem 6rem rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    align-items: center;
+    width: 90%;
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .nav.nav--open {
+    z-index: 1001;
+  }
+
+  /* Link styling inside mobile modal */
+  .nav.nav--open .nav__link {
+    font-size: 2.2rem;
+  }
+
+  .nav.nav--open .nav__link--btn {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .nav__item {
+    margin-left: 0;
+  }
+
+  .header {
+    padding: 0 1.5rem;
+  }
+
+  .header__title {
+    grid-template-columns: 1fr;
+    max-width: 60rem;
+    row-gap: 2rem;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .header__img {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    transform: translateY(0);
+    width: 80%;
+    margin: 2rem auto 0 auto;
+  }
+
+  .section {
+    padding: 6rem 1.5rem;
+  }
+
+  .section__title {
+    margin-bottom: 4rem;
+    max-width: 60rem;
+    padding: 0 0.5rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 0 1.5rem;
+  }
+
+  .features__feature {
+    width: 100%;
+    font-size: 1.6rem;
+  }
+
+  .operations {
+    margin: 6rem auto 0 auto;
+  }
+
+
+
+  .operations__content {
+    padding: 2rem;
+  }
+
+  .slider {
+    height: 35rem;
+  }
+
+  .slide {
+    height: 35rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .testimonial {
+    width: 100%;
+    padding: 0 5rem;
+  }
+
+  .testimonial::before {
+    left: 0;
+    font-size: 8rem;
+    top: -2rem;
+  }
+
+  .modal {
+    max-width: 90%;
+    padding: 2rem;
+  }
+
+  .modal__form {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .footer {
+    padding: 4rem 1.5rem;
+  }
+
+  .footer__nav {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer__item {
+    margin-right: 0;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1.6rem;
+  }
+
+  .slider__btn {
+    height: 4rem;
+    width: 4rem;
+    font-size: 2.4rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Restore desktop layout */
+  html {
+    font-size: 62.5%;
+  }
+
+  .nav {
+    padding: 0 6rem;
+    height: 9rem;
+  }
+
+  .header__title {
+    grid-template-columns: 3fr 2fr;
+    max-width: 115rem;
+    align-items: start;
+    justify-items: start;
+  }
+
+  .header__img {
+    grid-column: 2 / 3;
+    grid-row: 1 / span 4;
+    transform: translateY(-6rem);
+    width: 100%;
+    margin: 0;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin: 0 12rem;
+  }
+
+  .features__feature {
+    width: 70%;
+  }
+
+  .section {
+    padding: 15rem 3rem;
+  }
+
+  .section__title {
+    margin-bottom: 8rem;
+    max-width: 80rem;
+  }
+
+  .slider {
+    height: 50rem;
+  }
+
+  .slide {
+    height: 50rem;
+  }
+
+  .testimonial {
+    width: 65%;
+  }
+
+  .modal {
+    max-width: 60rem;
+    padding: 5rem 6rem;
+  }
+
+  .modal__form {
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+  }
+
+  .footer {
+    padding: 10rem 3rem;
+  }
+
+  .footer__nav {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 1.25rem 4.5rem;
+  }
+}
+
+@media (max-width: 453px) {
+  .section {
+    padding: 4rem 1rem;
+  }
+
+  .header {
+    padding: 0 1rem;
+  }
+
+  .nav.nav--open .nav__links {
+    width: 95%;
+    padding: 3rem 2rem;
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1.4rem;
+  }
+  
+  .btn--show-modal {
+    padding: 0.8rem 1rem;
+    font-size: 1.2rem;
+  }
+
+  h1 { font-size: clamp(2rem, 10vw, 3rem); word-break: break-word; }
+  h2, h3, h4 { word-break: break-word; }
+  h4 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  
+  .header__title { row-gap: 1.5rem; }
+  
+  .features__feature { padding: 0 1rem; }
+  .operations__content { padding: 1.5rem; grid-template-columns: 1fr; text-align: center; }
+  .operations__icon { margin: 0 auto 1.5rem auto; }
+  .operations__content p { grid-column: 1; margin-top: 1.5rem;}
+  
+  .operations__tab-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .operations__tab { margin-right: 0; transform: translateY(0); margin-bottom: 0.5rem; }
+  .operations__tab--active { transform: translateY(0); box-shadow: inset 0 0 0 2px white; }
+
+  .slider { height: 45rem; }
+  .slide { height: 45rem; }
+  .testimonial { width: 100%; padding: 0 3.5rem; }
+  .testimonial::before { display: block; font-size: 6rem; left: -1rem; top: -1.5rem; }
+  
+  .modal { padding: 2rem 1.5rem; }
+  
+  .footer { padding: 3rem 1.5rem; }
 }

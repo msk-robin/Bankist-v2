@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="img/hero.png" />
 
     <link
       href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600&display=swap"
@@ -13,9 +16,18 @@
     <link rel="stylesheet" href="style.css" />
     <title>Bankist | When Banking meets Minimalist</title>
 
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script defer src="validation.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
+    <!--
+      NAV COMPONENT (copyable):
+      - Dependencies: styles for `.nav`, `.nav__links`, `.nav__toggle`
+      - JS: expects `#primary-navigation` and `.nav__toggle` to exist
+      - Mobile: toggle button toggles the `.nav--open` class on `.nav`
+      Copy nav block + CSS + JS to reuse the responsive nav in another project.
+    -->
     <header class="header">
       <nav class="nav">
         <img
@@ -24,9 +36,18 @@
           class="nav__logo"
           id="logo"
           designer="Robin"
-          data-version-number="3.0" 
+          data-version-number="3.0"
+          decoding="async"
         />
-        <ul class="nav__links">
+        <button
+          class="nav__toggle"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          ☰
+        </button>
+        <ul class="nav__links" id="primary-navigation">
           <li class="nav__item">
             <a class="nav__link" href="#section--1">Features</a>
           </li>
@@ -44,6 +65,11 @@
         </ul>
       </nav>
 
+      <!--
+        HERO / Header component (copyable):
+        - Uses `.header__title`, `.header__img`, and `.highlight` classes
+        - Keep image markup and `.header__img` sizing in CSS for layout
+      -->
       <div class="header__title">
         <!-- <h1 onclick="alert('HTML alert')"> -->
         <h1>
@@ -59,10 +85,18 @@
           src="img/hero.png"
           class="header__img"
           alt="Minimalist bank items"
+          decoding="async"
         />
       </div>
     </header>
 
+    <!--
+      FEATURES GRID (copyable):
+      - `.features` is a responsive grid. Each card uses `.features__feature`.
+      - Lazy images use `data-src` and `.lazy-img` (JS swaps `data-src` -> `src`).
+      - To reuse: copy the `.features` container plus its children and include
+        the lazy-loading JS snippet (looks for `img[data-src]`).
+    -->
     <section class="section" id="section--1">
       <div class="section__title">
         <h2 class="section__description">Features</h2>
@@ -77,6 +111,8 @@
           data-src="img/digital.jpg"
           alt="Computer"
           class="features__img lazy-img"
+          loading="lazy"
+          decoding="async"
         />
         <div class="features__feature">
           <div class="features__icon">
@@ -108,6 +144,8 @@
           data-src="img/grow.jpg"
           alt="Plant"
           class="features__img lazy-img"
+          loading="lazy"
+          decoding="async"
         />
 
         <img
@@ -115,6 +153,8 @@
           data-src="img/card.jpg"
           alt="Credit card"
           class="features__img lazy-img"
+          loading="lazy"
+          decoding="async"
         />
         <div class="features__feature">
           <div class="features__icon">
@@ -135,10 +175,17 @@
       <div class="section__title">
         <h2 class="section__description">Operations</h2>
         <h3 class="section__header">
-          Streamlined  for all your financial needs.
+          Streamlined for all your financial needs.
         </h3>
       </div>
 
+      <!--
+        OPERATIONS (tabs) component (copyable):
+        - Tab buttons: `.operations__tab` with `data-tab="n"` attribute
+        - Content panels: `.operations__content--<n>` and `.operations__content`
+        - JS: event delegation on `.operations__tab-container` activates tabs
+        To reuse: copy the tab container, buttons (with data-tab), and panels.
+      -->
       <div class="operations">
         <div class="operations__tab-container">
           <button
@@ -198,8 +245,8 @@
           </h5>
           <p>
             Closing your account is as simple as opening one. If you no longer
-            need our services, you can close your account instantly, no questions
-            asked.
+            need our services, you can close your account instantly, no
+            questions asked.
           </p>
         </div>
       </div>
@@ -213,6 +260,12 @@
         </h3>
       </div>
 
+      <!--
+        SLIDER (testimonial) component (copyable):
+        - Slides: `.slide` (JS positions slides via `transform: translateX()`)
+        - Controls: `.slider__btn--left`, `.slider__btn--right`, and `.dots`
+        - To reuse: include the markup and the slider JS block (uses `.slide`).
+      -->
       <div class="slider">
         <div class="slide slide--1">
           <div class="testimonial">
@@ -223,7 +276,13 @@
               life beyond imagination. Highly recommended!"
             </blockquote>
             <address class="testimonial__author">
-              <img src="img/user-1.jpg" alt="" class="testimonial__photo" />
+              <img
+                src="img/user-1.jpg"
+                alt=""
+                class="testimonial__photo"
+                loading="lazy"
+                decoding="async"
+              />
               <h6 class="testimonial__name">Aarav Lynn</h6>
               <p class="testimonial__location">South AFrica, SA</p>
             </address>
@@ -241,7 +300,13 @@
               without any fuss. It's the future of banking."
             </blockquote>
             <address class="testimonial__author">
-              <img src="img/user-2.jpg" alt="" class="testimonial__photo" />
+              <img
+                src="img/user-2.jpg"
+                alt=""
+                class="testimonial__photo"
+                loading="lazy"
+                decoding="async"
+              />
               <h6 class="testimonial__name">Miyah Miles</h6>
               <p class="testimonial__location">London, UK</p>
             </address>
@@ -254,12 +319,19 @@
               Finally free from old-school banks
             </h5>
             <blockquote class="testimonial__text">
-              "I was tired of hidden fees and complex processes with my old bank.
-              Bankist offered a refreshing change, providing transparent and
-              efficient services. I feel truly free from old-school banking!"
+              "I was tired of hidden fees and complex processes with my old
+              bank. Bankist offered a refreshing change, providing transparent
+              and efficient services. I feel truly free from old-school
+              banking!"
             </blockquote>
             <address class="testimonial__author">
-              <img src="img/user-3.jpg" alt="" class="testimonial__photo" />
+              <img
+                src="img/user-3.jpg"
+                alt=""
+                class="testimonial__photo"
+                loading="lazy"
+                decoding="async"
+              />
               <h6 class="testimonial__name">Francisco Gomes</h6>
               <p class="testimonial__location">Mombasa, Kenya</p>
             </address>
@@ -309,7 +381,13 @@
           <a class="footer__link" href="#">Contact Us</a>
         </li>
       </ul>
-      <img src="img/icon.png" alt="Logo" class="footer__logo" />
+      <img
+        src="img/icon.png"
+        alt="Logo"
+        class="footer__logo"
+        loading="lazy"
+        decoding="async"
+      />
       <p class="footer__copyright">
         &copy; Copyright by
         <a
@@ -321,6 +399,13 @@
       </p>
     </footer>
 
+    <!--
+      MODAL + FORM (copyable modal card):
+      - Markup: `.modal` (card) and `.overlay` (backdrop). Toggle `.hidden`.
+      - Form: `.modal__form` with inputs and a `.btn` submit.
+      - JS: `.btn--show-modal` opens modal; `.btn--close-modal` closes it.
+      To reuse: copy both `.modal` and `.overlay` plus the open/close JS.
+    -->
     <div class="modal hidden">
       <button class="btn--close-modal">&times;</button>
       <h2 class="modal__header">
@@ -328,16 +413,26 @@
         in just <span class="highlight">5 minutes</span>
       </h2>
       <form class="modal__form">
-        <label>First Name</label>
-        <input type="text" />
-        <label>Last Name</label>
-        <input type="text" />
-        <label>Email Address</label>
-        <input type="email" />
-        <button class="btn">Next step &rarr;</button>
+        <div id="nameFields" style="display: contents;">
+          <label for="fname">First Name</label>
+          <input id="fname" type="text" required minlength="2" />
+          <label for="lname">Last Name</label>
+          <input id="lname" type="text" required minlength="2" />
+        </div>
+        <label for="signup-email">Email Address</label>
+        <input id="signup-email" type="email" required />
+        
+        <div id="validationBox" style="display: none; grid-column: 1 / -1; text-align: center; margin-top: 1rem;">
+          <label for="val-code" style="display: block; font-size: 1.5rem; margin-bottom: 0.5rem;">Validation Code sent to your email.</label>
+          <input id="val-code" type="text" placeholder="123456" style="width: 50%; text-align: center; letter-spacing: 5px; font-size: 2rem;" />
+          <p id="countdownText" style="margin-top: 1rem; color: #ffb003; font-size: 1.4rem;">Time until resend: 02:00</p>
+          <a id="resendLink" style="display: none; margin-top: 1rem; color: #5ec576; font-size: 1.4rem; cursor: pointer; text-decoration: underline;">Resend Code</a>
+        </div>
+
+        <button id="formBtn" class="btn">Next step &rarr;</button>
       </form>
     </div>
+    </div>
     <div class="overlay hidden"></div>
-
   </body>
 </html>
